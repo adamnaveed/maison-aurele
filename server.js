@@ -86,7 +86,7 @@ app.get('/menu', (req, res) => {
   res.send(views.menu(req.ctx({ menus, wines: q.wines.all() })));
 });
 app.get('/story', (req, res) => res.send(views.story(req.ctx())));
-app.get('/reserve', (req, res) => res.send(views.reserve(req.ctx({ ...reserveCtx(req), values: { menu: 1 } }))));
+app.get('/reserve', (req, res) => res.send(views.reserve(req.ctx({ ...reserveCtx(req), values: { menu: 1, seating: SEATINGS.includes(req.query.seating) ? req.query.seating : undefined } }))));
 
 app.post('/reserve', requireUser, (req, res) => {
   const date = clean(req.body.date, 10);

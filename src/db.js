@@ -93,7 +93,8 @@ function seed(db) {
   const insRes = db.prepare('INSERT INTO reservations (ref, user_id, table_id, date, seating, party, menu_id, pairing, occasion, dietary, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
   const openDays = []; for (let d = 1; d < 60; d++) { const x = addDays(today(), d); if (![1, 2].includes(weekday(x))) openDays.push(x); }
   insRes.run(ref(), demo, 7, openDays[3], '19:00', 4, 1, 1, 'Anniversary', null, 'confirmed');
-  insRes.run(ref(), demo, 1, addDays(today(), -30), '21:00', 2, 2, 0, null, 'No mushrooms', 'confirmed');
+  let past = addDays(today(), -30); while ([1, 2].includes(weekday(past))) past = addDays(past, -1); // closed Monday and Tuesday
+  insRes.run(ref(), demo, 1, past, '21:00', 2, 2, 0, null, 'No mushrooms', 'confirmed');
   // Other guests: Fridays and Saturdays fill up, the next Saturday is fully booked.
   let fullSat = false;
   openDays.forEach((date, i) => {
